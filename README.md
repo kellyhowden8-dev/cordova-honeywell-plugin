@@ -9,6 +9,32 @@ I have just copied all the code from above source and added extra properties as 
 
 **So all credit goes to the original one.**
 
+Requirements
+------------
+
+- Cordova `>= 12.0.0`
+- cordova-android `>= 12.0.0`
+- JDK 17 (Java 17) for building
+
+Older Cordova / cordova-android releases use Gradle versions that do not
+support Java 17 and will fail to build this plugin.
+
+Security
+--------
+
+This plugin ships the Honeywell AIDC SDK as a vendored binary JAR at
+`src/android/libs/DataCollection.jar` because Honeywell does not currently
+publish the SDK to a public Maven repository. Before building or publishing,
+verify the JAR matches the expected SHA-256 hash documented in
+[`CHECKSUMS.md`](./CHECKSUMS.md):
+
+```sh
+sha256sum src/android/libs/DataCollection.jar
+```
+
+If the hash does not match the value in `CHECKSUMS.md`, do not trust the
+binary. See `CHECKSUMS.md` for the upstream source and version metadata.
+
 Install
 -------
 

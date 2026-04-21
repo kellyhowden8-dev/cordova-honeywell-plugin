@@ -1,0 +1,23 @@
+// The Honeywell AIDC SDK ("DataCollection.jar") is not currently published to
+// Maven Central or a public Honeywell Maven repository, so it is shipped as a
+// vendored JAR under src/android/libs/ (see CHECKSUMS.md for provenance and
+// the SHA-256 hash).
+//
+// If/when Honeywell publishes the AIDC SDK to a Maven repository, replace the
+// bundled JAR with a dependency here, e.g.:
+//
+//     repositories {
+//         mavenCentral()
+//         // maven { url 'https://nexus.honeywell.com/repository/HoneywellPublicMaven/' }
+//     }
+//
+//     dependencies {
+//         implementation 'com.honeywell.aidc:AidcSDK:<version>'
+//     }
+
+android {
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
