@@ -6,7 +6,7 @@
     <name>HoneywellScanner</name>
     <description>Honeywell Scanner Plugin</description>
     <engines>
-        <engine name="cordova" version=">=3.0.0" />
+        <engine name="cordova" version=">=10.0.0" />
     </engines>
     <js-module src="www/honeywell.js" name="HoneywellScannerPlugin">
         <clobbers target="plugins.honeywell" />
@@ -24,5 +24,6 @@
         </config-file>
         <source-file src="src/android/libs/DataCollection.jar" target-dir="libs" />
         <source-file src="src/android/HoneywellScannerPlugin.java" target-dir="src/com/icsfl/rfsmart/honeywell" />
+        <resource-file src="src/android/build-extras.gradle" target="build-extras.gradle" />
     </platform>
 </plugin>

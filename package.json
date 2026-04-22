@@ -16,8 +16,6 @@
     "url": "https://github.com/kulkarniswapnil/honeywell-scanner/issues"
   },
   "homepage": "https://github.com/kulkarniswapnil/honeywell-scanner",
-  "dependencies": {
-    "user": "0.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {}
 }
