@@ -25,7 +25,7 @@ import java.util.Map;
 
 public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeReader.BarcodeListener {
     private static final String TAG = "HoneywellScanner";
-    private static BarcodeReader barcodeReader;
+    private BarcodeReader barcodeReader;
     private AidcManager manager;
     private CallbackContext callbackContext;
 
@@ -76,7 +76,7 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                     try {
                         barcodeReader.claim();
                     } catch (ScannerUnavailableException e) {
-                        e.printStackTrace();
+                        Log.e(TAG, "Scanner unavailable during initialization", e);
                     }
                 }
             }
@@ -91,10 +91,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                 try {
                     barcodeReader.softwareTrigger(true);
                 } catch (ScannerNotClaimedException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner not claimed during softwareTriggerStart", e);
                     NotifyError("ScannerNotClaimedException");
                 } catch (ScannerUnavailableException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner unavailable during softwareTriggerStart", e);
                  NotifyError("ScannerUnavailableException");
                 }
             }
@@ -103,10 +103,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                 try {
                     barcodeReader.softwareTrigger(false);
                 } catch (ScannerNotClaimedException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner not claimed during softwareTriggerStop", e);
                     NotifyError("ScannerNotClaimedException");
                 } catch (ScannerUnavailableException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner unavailable during softwareTriggerStop", e);
                  NotifyError("ScannerUnavailableException");
                 }
             }
@@ -119,10 +119,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                 try {
                    barcodeReader.softwareTrigger(false);
                 } catch (ScannerNotClaimedException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner not claimed during listen", e);
                     NotifyError("ScannerNotClaimedException2");
                 } catch (ScannerUnavailableException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner unavailable during listen", e);
                      NotifyError("ScannerUnavailableException2");
                 }
             }
@@ -131,7 +131,7 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                 try {
                     barcodeReader.claim();
                 } catch (ScannerUnavailableException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner unavailable during claim", e);
                     NotifyError("Scanner unavailable");
                 }
             }
@@ -139,10 +139,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                 try {
                    barcodeReader.softwareTrigger(false);
                 } catch (ScannerNotClaimedException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner not claimed during claim", e);
                     NotifyError("ScannerNotClaimedException2");
                 } catch (ScannerUnavailableException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner unavailable during claim softwareTrigger", e);
                      NotifyError("ScannerUnavailableException2");
                 }
             }
@@ -154,14 +154,17 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
                 try {
                    barcodeReader.softwareTrigger(false);
                 } catch (ScannerNotClaimedException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner not claimed during release", e);
                     NotifyError("ScannerNotClaimedException2");
                 } catch (ScannerUnavailableException e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "Scanner unavailable during release", e);
                      NotifyError("ScannerUnavailableException2");
                 }
             }
-         }
+         } else {
+            callbackContext.error("Unknown action: " + action);
+            return false;
+        }
         return true;
     }
 
@@ -176,10 +179,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
             try {
                 barcodeReader.softwareTrigger(false);
             } catch (ScannerNotClaimedException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner not claimed during onBarcodeEvent", e);
                 NotifyError("ScannerNotClaimedException2");
             } catch (ScannerUnavailableException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner unavailable during onBarcodeEvent", e);
                     NotifyError("ScannerUnavailableException2");
             }
         }
@@ -192,10 +195,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
             try {
                 barcodeReader.softwareTrigger(false);
             } catch (ScannerNotClaimedException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner not claimed during onFailureEvent", e);
                 NotifyError("ScannerNotClaimedException2");
             } catch (ScannerUnavailableException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner unavailable during onFailureEvent", e);
                     NotifyError("ScannerUnavailableException2");
             }
         }
@@ -208,7 +211,7 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
             try {
                 barcodeReader.claim();
             } catch (ScannerUnavailableException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner unavailable during onResume claim", e);
                 NotifyError("The scanner is unavailable");
             }
         }
@@ -216,10 +219,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
             try {
                 barcodeReader.softwareTrigger(false);
             } catch (ScannerNotClaimedException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner not claimed during onResume", e);
                 NotifyError("ScannerNotClaimedException2");
             } catch (ScannerUnavailableException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner unavailable during onResume softwareTrigger", e);
                     NotifyError("ScannerUnavailableException2");
             }
         }
@@ -235,10 +238,10 @@ public class HoneywellScannerPlugin extends CordovaPlugin implements BarcodeRead
             try {
                 barcodeReader.softwareTrigger(false);
             } catch (ScannerNotClaimedException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner not claimed during onPause", e);
                 NotifyError("ScannerNotClaimedException2");
             } catch (ScannerUnavailableException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Scanner unavailable during onPause", e);
                     NotifyError("ScannerUnavailableException2");
             }
         }
